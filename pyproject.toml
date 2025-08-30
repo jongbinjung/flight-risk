@@ -1,0 +1,41 @@
+[project]
+name = "flight-risk"
+version = "0.1.0"
+description = "Add your description here"
+
+readme = "README.md"
+
+requires-python = ">=3.12"
+
+dependencies = [
+    "numpy>=2.3.2",
+    "polars>=1.32.3",
+    "pyarrow>=21.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipython>=9.5.0",
+    "ruff>=0.12.11",
+]
+
+[tool.ruff]
+line-length = 120
+respect-gitignore = true
+src = [
+  "src",
+]
+
+format.indent-style = "space"
+format.quote-style = "double"
+
+lint.extend-select = [
+  "I",
+]
+
+# Do not enforce usage in init files
+lint.per-file-ignores."__init__.py" = [
+  "E402",
+  "F401",
+]
+
